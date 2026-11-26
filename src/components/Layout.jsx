@@ -1,5 +1,6 @@
 import { NavLink, Link, Outlet, useLocation } from 'react-router-dom'
 import Icon from './Icons'
+import { useAuth } from './AuthGate'
 
 // Menús de cada producto, con lo NUEVO marcado como en la propuesta (hoja 9).
 const NAVS = {
@@ -142,6 +143,7 @@ function NavGroup({ item }) {
 
 export default function Layout({ product }) {
   const nav = NAVS[product]
+  const { logout } = useAuth()
   return (
     <div className="shell">
       <aside className="sidebar">
@@ -174,6 +176,7 @@ export default function Layout({ product }) {
           </div>
           <div className="grow" />
           <span className="xs muted">Assistcargo · Control de Temperatura · Datos de ejemplo</span>
+          <button className="btn sm" onClick={logout}><Icon name="logout" size={13} />Salir</button>
         </header>
         <main className="page">
           <Outlet />
